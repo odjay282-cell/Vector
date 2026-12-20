@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Cloud-saved player garage, car unlocks, preferences, and racing stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Driver display name shown in lobbies and leaderboards." },
+        "selectedCarId": { "type": "string", "description": "Currently active car identifier." },
+        "carColorHex": { "type": "string", "description": "Hex paint color of the selected car." },
+        "credits": { "type": "integer", "description": "In-game race credits." },
+        "unlockedCarIds": { "type": "array", "description": "List of unlocked car IDs (max 20)." },
+        "completedLevels": { "type": "integer", "description": "Highest completed career level index." },
+        "totalWins": { "type": "integer", "description": "Total races won." },
+        "totalDistanceKm": { "type": "number", "description": "Total distance driven in kilometers." },
+        "bestLapMs": { "type": "integer", "description": "Best recorded lap time in milliseconds (0 if none)." },
+        "transmissionMode": { "type": "string", "enum": ["MANUAL", "AUTO"], "description": "Preferred gearbox mode." },
+        "cameraMode": { "type": "string", "enum": ["CHASE", "COCKPIT", "HOOD", "ORBIT", "TOP"], "description": "Preferred camera angle." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of profile creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last profile update." }
+      },
+      "required": ["userId", "displayName", "selectedCarId", "carColorHex", "credits", "unlockedCarIds", "completedLevels", "totalWins", "totalDistanceKm", "bestLapMs", "transmissionMode", "cameraMode", "createdAt", "updatedAt"]
+    },
+    "RaceRoom": {
+      "title": "RaceRoom",
+      "description": "Multiplayer lobby and live race session metadata.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Short alphanumeric room join code." },
+        "hostUserId": { "type": "string", "description": "UID of the room host." },
+        "hostName": { "type": "string", "description": "Display name of the host." },
+        "mapId": { "type": "string", "description": "Selected track identifier." },
+        "gameMode": { "type": "string", "enum": ["RACE", "TIME_ATTACK", "DRIFT", "FREE_ROAM"], "description": "Selected mode." },
+        "laps": { "type": "integer", "description": "Number of race laps (1 to 5)." },
+        "status": { "type": "string", "enum": ["WAITING", "RACING", "FINISHED"], "description": "Current room lifecycle state." },
+        "memberUids": { "type": "array", "description": "UIDs currently in the room (1 to 6)." },
+        "maxPlayers": { "type": "integer", "description": "Maximum allowed players (2 to 6)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when room was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last room update." }
+      },
+      "required": ["roomCode", "hostUserId", "hostName", "mapId", "gameMode", "laps", "status", "memberUids", "maxPlayers", "createdAt", "updatedAt"]
+    },
+    "RacerState": {
+      "title": "RacerState",
+      "description": "Per-player live 3D telemetry inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Driver handle." },
+        "carId": { "type": "string", "description": "Selected car ID." },
+        "carColorHex": { "type": "string", "description": "Car paint color hex." },
+        "memberUids": { "type": "array", "description": "Denormalized room member UIDs for authorized reads." },
+        "posX": { "type": "number", "description": "Track lateral/world X coordinate." },
+        "posZ": { "type": "number", "description": "Track forward/world Z coordinate." },
+        "headingDeg": { "type": "number", "description": "Vehicle heading angle in degrees." },
+        "speedKmh": { "type": "number", "description": "Current vehicle speed in km/h." },
+        "gear": { "type": "integer", "description": "Current gear (-1 reverse, 0 neutral, 1-7 forward)." },
+        "progress": { "type": "number", "description": "Total race progress (laps + fractional lap)." },
+        "finished": { "type": "boolean", "description": "Whether the racer crossed the finish line." },
+        "finishTimeMs": { "type": "integer", "description": "Finish time in milliseconds." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last telemetry update." }
+      },
+      "required": ["userId", "displayName", "carId", "carColorHex", "memberUids", "posX", "posZ", "headingDeg", "speedKmh", "gear", "progress", "finished", "finishTimeMs", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII verified lap time and race score entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Driver display handle." },
+        "carId": { "type": "string", "description": "Car model ID used." },
+        "carName": { "type": "string", "description": "Car display name." },
+        "mapId": { "type": "string", "description": "Track ID." },
+        "gameMode": { "type": "string", "enum": ["RACE", "TIME_ATTACK", "DRIFT", "FREE_ROAM"], "description": "Mode played." },
+        "lapTimeMs": { "type": "integer", "description": "Recorded lap or run time in ms." },
+        "topSpeedKmh": { "type": "integer", "description": "Top speed achieved in km/h." },
+        "score": { "type": "integer", "description": "Race or drift score points." },
+        "publicEntry": { "type": "boolean", "description": "Marks non-PII record visible on leaderboard." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of submission." }
+      },
+      "required": ["userId", "displayName", "carId", "carName", "mapId", "gameMode", "lapTimeMs", "topSpeedKmh", "score", "publicEntry", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private per-user profile, garage unlocks, and settings."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/RaceRoom" },
+      "description": "Active multiplayer race rooms."
+    },
+    "/rooms/{roomId}/racers/{racerId}": {
+      "schema": { "$ref": "#/entities/RacerState" },
+      "description": "Live telemetry state per racer in a multiplayer room."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global non-PII leaderboard entries."
+    }
+  }
+}

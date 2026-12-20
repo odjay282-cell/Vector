@@ -1,0 +1,6 @@
+{
+  "name": "Apex Drive",
+  "description": "Realistic 3D car driving and racing game with manual gears, steering wheel, cockpit and exterior cameras, detailed cars, multiple maps, levels, single-player and online multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
